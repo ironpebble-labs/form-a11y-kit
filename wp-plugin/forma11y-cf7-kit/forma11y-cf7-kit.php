@@ -17,9 +17,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FORMA11Y_CF7_VERSION', '1.0.0' );
-define( 'FORMA11Y_CF7_OPTION_KEY', 'forma11y_cf7_settings' );
+if ( ! defined( 'FORMA11Y_CF7_VERSION' ) ) {
+	define( 'FORMA11Y_CF7_VERSION', '1.0.1' );
+}
+if ( ! defined( 'FORMA11Y_CF7_OPTION_KEY' ) ) {
+	define( 'FORMA11Y_CF7_OPTION_KEY', 'forma11y_cf7_settings' );
+}
 
+if ( ! function_exists( 'forma11y_cf7_get_settings' ) ) {
 /**
  * Return plugin settings merged with safe defaults.
  *
@@ -48,13 +53,15 @@ function forma11y_cf7_get_settings() {
 	$merged = wp_parse_args( $saved, $defaults );
 	$merged['disable_cf7_css']   = (bool) apply_filters( 'forma11y_cf7_disable_default_css', $merged['disable_cf7_css'] );
 	$merged['enqueue_base_css']  = (bool) apply_filters( 'forma11y_cf7_enqueue_base_css', $merged['enqueue_base_css'] );
-	$merged['focus_target']      = in_array( $merged['focus_target'], array( 'summary', 'first_invalid' ), true )
-		? (string) apply_filters( 'forma11y_cf7_focus_target', $merged['focus_target'] )
+	$filtered_focus              = (string) apply_filters( 'forma11y_cf7_focus_target', $merged['focus_target'] );
+	$merged['focus_target']      = in_array( $filtered_focus, array( 'summary', 'first_invalid' ), true )
+		? $filtered_focus
 		: 'summary';
 	$merged['summary_heading']   = (string) apply_filters( 'forma11y_cf7_error_summary_heading', $merged['summary_heading'] );
 	$merged['announce_delay_ms'] = max( 150, min( 1500, absint( $merged['announce_delay_ms'] ) ) );
 
 	return $merged;
+}
 }
 
 /**
@@ -113,7 +120,7 @@ function forma11y_cf7_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'forma11y_cf7_enqueue_assets', 30 );
 
 /**
- * Add novalidate support and mark CF7 forms with deterministic enhancer hook.
+ * Mark CF7 forms with the deterministic FormA11y data attribute hook.
  */
 function forma11y_cf7_decorate_form_attributes( $atts ) {
 	if ( ! is_array( $atts ) ) {

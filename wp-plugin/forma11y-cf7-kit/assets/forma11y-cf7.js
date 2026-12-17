@@ -62,11 +62,22 @@
     return region;
   }
 
+  function escapeCssIdent(str) {
+    if (typeof CSS !== 'undefined' && typeof CSS.escape === 'function') {
+      return CSS.escape(str);
+    }
+    return String(str).replace(/([!"#$%&'()*+,.\/:;<=>?@[\\\]^`{|}~])/g, '\\$1');
+  }
+
   function resolveFieldLabel(form, field) {
     if (field.id) {
-      var explicitLabel = form.querySelector('label[for="' + field.id.replace(/"/g, '\\"') + '"]');
-      if (explicitLabel) {
-        return explicitLabel.textContent.replace(/\s*\*\s*$/, '').replace(/\s+/g, ' ').trim();
+      try {
+        var explicitLabel = form.querySelector('label[for="' + escapeCssIdent(field.id) + '"]');
+        if (explicitLabel) {
+          return explicitLabel.textContent.replace(/\s*\*\s*$/, '').replace(/\s+/g, ' ').trim();
+        }
+      } catch (_err) {
+        // Fallback to parent label / aria-label if selector cannot match
       }
     }
     var parentLabel = field.closest ? field.closest('label') : null;
