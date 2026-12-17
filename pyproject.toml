@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forma11y-kit"
+version = "1.0.0"
+description = "WCAG 2.2 accessibility & error-handling kit and template auditor for Contact Form 7."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "IronPebble Labs", email = "support@ironpebblelabs.com" }]
+keywords = ["wordpress", "contact-form-7", "accessibility", "wcag", "a11y", "aria"]
+dependencies = []
+
+[project.scripts]
+forma11y-audit = "forma11y_audit:main"
+
+[project.urls]
+Homepage = "https://ironpebblelabs.com/p/form-a11y-kit"
+Repository = "https://github.com/ironpebble-labs/form-a11y-kit"

@@ -1,0 +1,6 @@
+[text* your-name placeholder "Your Name"]
+[email* your-email placeholder "you@example.com"]
+[tel your-phone]
+[radio preferred-contact "Email" "Phone"]
+[textarea* your-message]
+[submit "Send Message"]

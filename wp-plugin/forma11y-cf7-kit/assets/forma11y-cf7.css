@@ -1,0 +1,95 @@
+/* FormA11y Kit for Contact Form 7 — Accessible Base Styles (MIT License) */
+
+.forma11y-visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.wpcf7-form {
+  --fa11y-error: #b91c1c;
+  --fa11y-error-bg: #fef2f2;
+  --fa11y-focus: #1d4ed8;
+  --fa11y-border: #64748b;
+}
+
+.forma11y-error-summary {
+  margin-block-end: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--fa11y-error);
+  border-inline-start-width: 6px;
+  border-radius: 6px;
+  background-color: var(--fa11y-error-bg);
+  color: #111827;
+}
+
+.forma11y-error-summary:focus {
+  outline: 3px solid var(--fa11y-focus);
+  outline-offset: 2px;
+}
+
+.forma11y-error-summary__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--fa11y-error);
+}
+
+.forma11y-error-summary__list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.forma11y-error-summary__list li + li {
+  margin-block-start: 0.35rem;
+}
+
+.forma11y-error-summary__list a {
+  color: #991b1b;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.wpcf7-form :is(input, select, textarea, button):focus-visible {
+  outline: 3px solid var(--fa11y-focus);
+  outline-offset: 2px;
+}
+
+.wpcf7-form :is(input, select, textarea):is([aria-invalid="true"], .wpcf7-not-valid, :user-invalid) {
+  border-color: var(--fa11y-error);
+}
+
+.wpcf7-form .wpcf7-not-valid-tip {
+  display: block;
+  margin-block-start: 0.35rem;
+  color: var(--fa11y-error);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.wpcf7-form :is(input[type="submit"], button[type="submit"]) {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wpcf7-form * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .forma11y-error-summary {
+    border: 2px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+}

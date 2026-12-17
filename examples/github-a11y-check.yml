@@ -1,0 +1,21 @@
+name: FormA11y WCAG 2.2 Check
+
+on:
+  pull_request:
+    paths:
+      - "**/*.html"
+      - "**/*.cf7"
+      - "forms/**"
+
+jobs:
+  forma11y-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit HTML & CF7 form templates
+        run: |
+          python3 forma11y_audit.py audit examples/sample-page.html --strict --format markdown
+          python3 forma11y_audit.py audit-cf7 examples/accessible-cf7-form.txt --strict --format markdown

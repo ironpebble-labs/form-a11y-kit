@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>FormA11y Kit — Offline CF7 Accessibility Simulator &amp; Template Auditor</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f8fafc, #070a10);
+      --surface: light-dark(#ffffff, #0e1420);
+      --surface-2: light-dark(#f1f5f9, #151e2e);
+      --border: light-dark(#cbd5e1, #223047);
+      --fg: light-dark(#0f172a, #eef4ff);
+      --muted: light-dark(#475569, #94a3b8);
+      --accent: light-dark(#2563eb, #60a5fa);
+      --err: light-dark(#b91c1c, #f87171);
+      --err-bg: light-dark(#fef2f2, #2b1215);
+      --ok: light-dark(#15803d, #4ade80);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--fg); line-height: 1.55;
+    }
+    :where(a, button, input, select, textarea):focus-visible {
+      outline: 3px solid var(--accent); outline-offset: 2px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 48px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    label { display: block; font-weight: 600; margin: 12px 0 4px; font-size: 0.92rem; }
+    input[type="text"], input[type="email"], textarea, select {
+      width: 100%; padding: 10px 12px; min-block-size: 44px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--fg); font: inherit;
+    }
+    textarea { min-height: 130px; font-family: ui-monospace, monospace; font-size: 0.88rem; }
+    button {
+      display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px;
+      padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--fg); font-weight: 600; cursor: pointer;
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .error-summary {
+      border: 2px solid var(--err); border-inline-start-width: 6px; border-radius: 8px;
+      background: var(--err-bg); padding: 12px 16px; margin-bottom: 16px;
+    }
+    .error-summary h3 { margin: 0 0 6px; font-size: 1rem; color: var(--err); }
+    .error-summary ul { margin: 0; padding-inline-start: 20px; }
+    .error-summary a { color: var(--err); font-weight: 600; }
+    .tip { display: none; color: var(--err); font-size: 0.86rem; font-weight: 600; margin-top: 4px; }
+    .tip.visible { display: block; }
+    .sr-log {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; font-family: ui-monospace, monospace; font-size: 0.82rem; min-height: 90px;
+      white-space: pre-wrap;
+    }
+    .finding { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); margin-top: 8px; font-size: 0.88rem; }
+    .finding.error { border-inline-start: 4px solid var(--err); }
+    .finding.ok { border-inline-start: 4px solid var(--ok); }
+    .visually-hidden { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <strong>FormA11y Kit</strong> &middot; Offline WCAG 2.2 CF7 Studio (100% Local)
+    </div>
+    <a href="https://ironpebblelabs.com/p/form-a11y-kit" target="_blank" rel="noopener">Get Pro Agency Kit ($19) &rarr;</a>
+  </header>
+
+  <main>
+    <h1>Contact Form 7 WCAG 2.2 Simulator &amp; Shortcode Auditor</h1>
+    <p>Runs locally in your browser with zero network calls. Test accessible error summaries and audit CF7 form templates.</p>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="sim-h">
+        <h2 id="sim-h">1. CF7 Error-Handling Simulator</h2>
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
+          <input type="checkbox" id="kitToggle" checked />
+          <label for="kitToggle" style="margin:0;cursor:pointer">Enable FormA11y Kit (ARIA summary + focus + live region)</label>
+        </div>
+
+        <form id="simForm" novalidate>
+          <div id="summaryHost"></div>
+          <div>
+            <label for="sim-name">Full Name <span aria-hidden="true">*</span></label>
+            <input id="sim-name" name="your-name" type="text" autocomplete="name" required aria-invalid="false" data-error="sim-name-tip" />
+            <span id="sim-name-tip" class="tip">Please enter your full name.</span>
+          </div>
+          <div>
+            <label for="sim-email">Work Email <span aria-hidden="true">*</span></label>
+            <input id="sim-email" name="your-email" type="email" autocomplete="email" required aria-invalid="false" data-error="sim-email-tip" />
+            <span id="sim-email-tip" class="tip">Please enter a valid email address.</span>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:8px">
+            <button type="submit" class="primary">Submit Form</button>
+            <button type="reset">Reset</button>
+          </div>
+        </form>
+
+        <h3 style="margin-top:18px;font-size:0.95rem">Screen Reader &amp; Focus Telemetry</h3>
+        <div id="srLog" class="sr-log" aria-live="polite">Ready. Try submitting empty fields with the toggle ON vs OFF.</div>
+      </section>
+
+      <section class="card" aria-labelledby="aud-h">
+        <h2 id="aud-h">2. CF7 Shortcode WCAG 2.2 Auditor</h2>
+        <label for="cf7Input">Paste Contact Form 7 Template</label>
+        <textarea id="cf7Input">[text* your-name placeholder "Name"]
+[email* your-email]
+[radio topic "Sales" "Support"]
+[submit "Send"]</textarea>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button type="button" class="primary" id="runAuditBtn">Audit Template</button>
+        </div>
+        <div id="auditOut" style="margin-top:12px"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('simForm');
+  var summaryHost = document.getElementById('summaryHost');
+  var srLog = document.getElementById('srLog');
+  var kitToggle = document.getElementById('kitToggle');
+  var fields = [document.getElementById('sim-name'), document.getElementById('sim-email')];
+
+  function logLine(msg) {
+    srLog.textContent = msg + '\n' + srLog.textContent;
+  }
+
+  fields.forEach(function (f) {
+    f.addEventListener('input', function () {
+      var tip = document.getElementById(f.dataset.error);
+      if (f.validity.valid) {
+        f.setAttribute('aria-invalid', 'false');
+        f.removeAttribute('aria-describedby');
+        tip.classList.remove('visible');
+      }
+    });
+  });
+
+  form.addEventListener('reset', function () {
+    summaryHost.innerHTML = '';
+    fields.forEach(function (f) {
+      f.setAttribute('aria-invalid', 'false');
+      f.removeAttribute('aria-describedby');
+      document.getElementById(f.dataset.error).classList.remove('visible');
+    });
+    logLine('[RESET] Form state cleared.');
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    summaryHost.innerHTML = '';
+    var invalid = [];
+    fields.forEach(function (f) {
+      var tip = document.getElementById(f.dataset.error);
+      if (!f.validity.valid) {
+        tip.classList.add('visible');
+        if (kitToggle.checked) {
+          f.setAttribute('aria-invalid', 'true');
+          f.setAttribute('aria-describedby', tip.id);
+        } else {
+          f.removeAttribute('aria-describedby');
+        }
+        invalid.push({ field: f, label: f.name, msg: tip.textContent });
+      } else {
+        tip.classList.remove('visible');
+        f.setAttribute('aria-invalid', 'false');
+        f.removeAttribute('aria-describedby');
+      }
+    });
+
+    if (!invalid.length) {
+      logLine('[PASS] All fields valid — wpcf7mailsent announced.');
+      return;
+    }
+
+    if (!kitToggle.checked) {
+      logLine('[KIT OFF] ' + invalid.length + ' errors shown visually only. Focus stays on Submit button; aria-describedby not linked.');
+      return;
+    }
+
+    var box = document.createElement('div');
+    box.className = 'error-summary';
+    box.setAttribute('role', 'alert');
+    box.setAttribute('tabindex', '-1');
+    var h = document.createElement('h3');
+    h.textContent = 'There are ' + invalid.length + ' errors in this form:';
+    var ul = document.createElement('ul');
+    invalid.forEach(function (it) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + it.field.id;
+      a.textContent = it.label + ': ' + it.msg;
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        it.field.focus();
+      });
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    box.appendChild(h);
+    box.appendChild(ul);
+    summaryHost.appendChild(box);
+    box.focus();
+    logLine('[KIT ON] Focus moved to ARIA error summary; ' + invalid.length + ' fields linked via aria-invalid="true" + aria-describedby.');
+  });
+
+  document.getElementById('runAuditBtn').addEventListener('click', function () {
+    var raw = document.getElementById('cf7Input').value;
+    var out = document.getElementById('auditOut');
+    out.innerHTML = '';
+    var tagRe = /\[(text|email|tel|url|textarea|select|checkbox|radio)(\*?)\s+([^\]]+)\]/gi;
+    var findings = [];
+    var m;
+    while ((m = tagRe.exec(raw)) !== null) {
+      var type = m[1].toLowerCase();
+      var tokens = m[3].trim().split(/\s+/);
+      var name = tokens[0];
+      var prefix = raw.slice(0, m.index).toLowerCase();
+      var inLabel = prefix.lastIndexOf('<label') > prefix.lastIndexOf('</label>');
+      var inFs = prefix.lastIndexOf('<fieldset') > prefix.lastIndexOf('</fieldset>');
+      if (type === 'checkbox' || type === 'radio') {
+        if (tokens.indexOf('use_label_element') === -1) findings.push('Missing use_label_element on [' + type + ' ' + name + '] (WCAG 1.3.1)');
+        if (!inFs) findings.push('Wrap [' + type + ' ' + name + '] in <fieldset><legend>...</legend></fieldset> (WCAG 1.3.1)');
+      } else {
+        if (!inLabel && raw.indexOf('for="') === -1) findings.push('Missing <label> around [' + type + ' ' + name + '] (WCAG 3.3.2)');
+        if ((type === 'email' || name.indexOf('name') !== -1 || type === 'tel') && !tokens.some(function (t) { return t.indexOf('autocomplete:') === 0; })) {
+          findings.push('Missing autocomplete option on [' + type + ' ' + name + '] (WCAG 1.3.5)');
+        }
+      }
+    }
+    if (!findings.length) {
+      var ok = document.createElement('div');
+      ok.className = 'finding ok';
+      ok.textContent = 'PASS: Zero WCAG 2.2 template issues detected.';
+      out.appendChild(ok);
+      return;
+    }
+    findings.forEach(function (txt) {
+      var div = document.createElement('div');
+      div.className = 'finding error';
+      div.textContent = txt;
+      out.appendChild(div);
+    });
+  });
+})();
+</script>
+</body>
+</html>

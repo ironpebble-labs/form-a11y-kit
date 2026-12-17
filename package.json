@@ -1,0 +1,20 @@
+{
+  "name": "@ironpebble-labs/form-a11y-kit",
+  "version": "1.0.0",
+  "description": "WCAG 2.2 accessibility & error-handling add-on, ARIA error summary runtime, and template auditor for Contact Form 7.",
+  "main": "wp-plugin/forma11y-cf7-kit/assets/forma11y-cf7.js",
+  "license": "MIT",
+  "keywords": [
+    "wordpress",
+    "contact-form-7",
+    "wcag",
+    "accessibility",
+    "a11y",
+    "aria"
+  ],
+  "homepage": "https://ironpebblelabs.com/p/form-a11y-kit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ironpebble-labs/form-a11y-kit"
+  }
+}

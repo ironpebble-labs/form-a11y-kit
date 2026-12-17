@@ -1,0 +1,28 @@
+<p>
+  <label for="cf7-your-name">Your Name <span aria-hidden="true">*</span></label>
+  [text* your-name id:cf7-your-name autocomplete:name]
+</p>
+
+<p>
+  <label for="cf7-your-email">Email Address <span aria-hidden="true">*</span></label>
+  [email* your-email id:cf7-your-email autocomplete:email]
+</p>
+
+<p>
+  <label for="cf7-your-phone">Phone (optional)</label>
+  [tel your-phone id:cf7-your-phone autocomplete:tel]
+</p>
+
+<fieldset>
+  <legend>Preferred Contact Method</legend>
+  [radio preferred-contact use_label_element default:1 "Email" "Phone"]
+</fieldset>
+
+<p>
+  <label for="cf7-your-message">Message <span aria-hidden="true">*</span></label>
+  [textarea* your-message id:cf7-your-message]
+</p>
+
+<p>
+  [submit "Send Message"]
+</p>
